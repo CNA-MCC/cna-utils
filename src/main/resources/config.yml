@@ -1,0 +1,3 @@
+messages:
+  plugin-prefix: "&f[&lCN&c&lA&f&lUtils&f] "
+  not-enough-permission: "§cYou don't have enough permission. §f(${permission})"
