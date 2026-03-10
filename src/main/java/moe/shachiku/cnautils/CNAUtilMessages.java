@@ -9,6 +9,8 @@ public class CNAUtilMessages {
 
     private String prefix;
     private String notEnoughPermissionMessage;
+    private String cnautilsHelpMessage;
+    private String versionMessage;
 
 
     CNAUtilMessages(CNAUtil plugin) {
@@ -21,8 +23,15 @@ public class CNAUtilMessages {
     public void reloadMessages() {
         ConfigurationSection msgsSection = plugin.getConfig().getConfigurationSection("messages");
 
-        prefix = ChatColor.translateAlternateColorCodes('&', msgsSection.getString("plugin-prefix"));
-        notEnoughPermissionMessage = ChatColor.translateAlternateColorCodes('&', msgsSection.getString("not-enough-permission"));
+        prefix = get("plugin-prefix");
+        notEnoughPermissionMessage = get("not-enough-permission");
+        cnautilsHelpMessage = get("cnautils-help-message");
+        versionMessage = get("version-message");
+    }
+
+
+    private String get(String key) {
+        return ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString("messages." + key));
     }
 
 
@@ -33,6 +42,16 @@ public class CNAUtilMessages {
 
     public String getNotEnoughPermissionMessage(String permission) {
         return notEnoughPermissionMessage.replace("${permission}", permission);
+    }
+
+
+    public String getCnautilsHelpMessage() {
+        return cnautilsHelpMessage;
+    }
+
+
+    public String getVersionMessage(String version) {
+        return versionMessage.replace("${version}", version);
     }
 
 }

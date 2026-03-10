@@ -1,3 +1,9 @@
 messages:
-  plugin-prefix: "&f[&lCN&c&lA&f&lUtils&f] "
+  plugin-prefix: "&8[&f&lCN&c&lA&f&lUtils&8] "
   not-enough-permission: "§cYou don't have enough permission. §f(${permission})"
+  version-message: "&fCNAUtils v${version}"
+  invalid-command-usage: "&cコマンドの使い方が間違っています。"
+  cnautils-help-message: |
+    &f利用可能なコマンド一覧:
+    &6/cnautils version&f : CNAUtilsのバージョンを表示します。
+    &6/cnautils help&f : cnautilsコマンドのヘルプを表示します。
