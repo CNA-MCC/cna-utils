@@ -15,12 +15,14 @@ import java.util.List;
 public class CNAUtil extends JavaPlugin {
 
     private static CNAUtilMessages messages;
+    private static CNAUtil instance;
 
 
     @Override
     public void onDisable() {
         super.onDisable();
 
+        instance = null;
         messages = null;
     }
 
@@ -31,6 +33,7 @@ public class CNAUtil extends JavaPlugin {
 
         saveDefaultConfig();
         messages = new CNAUtilMessages(this);
+        instance = this;
 
         Bukkit.getPluginManager().registerEvents(new EventProcessor(), this);
     }
@@ -116,6 +119,11 @@ public class CNAUtil extends JavaPlugin {
 
     private void sendCnautilsHelp(CommandSender sender) {
         sender.sendMessage(messages.getPrefix() + "\n" + messages.getCnautilsHelpMessage());
+    }
+
+
+    public CNAUtil getInstance() {
+        return instance;
     }
 
 
