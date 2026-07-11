@@ -108,7 +108,7 @@ public class CNAUtil extends JavaPlugin {
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         switch(command.getName().toLowerCase()) {
-            case "cnautils": {
+            case "cnautils" -> {
                 if (args.length == 1)
                     return List.of("version", "help").stream().filter(s -> s.startsWith(args[0])).toList();
             }
