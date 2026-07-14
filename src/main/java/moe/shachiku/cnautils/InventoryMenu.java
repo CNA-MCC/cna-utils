@@ -89,6 +89,11 @@ public class InventoryMenu implements InventoryHolder {
     }
 
 
+    public void close() {
+        List.copyOf(inv.getViewers()).forEach(human -> human.closeInventory());
+    }
+
+
     @Override
     public Inventory getInventory() {
         return inv;
