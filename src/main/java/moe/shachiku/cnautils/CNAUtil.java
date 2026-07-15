@@ -68,6 +68,7 @@ public class CNAUtil extends JavaPlugin {
                             ili.setPreHandler(e -> player.getInventory().addItem(e.getCurrentItem()));
                             ili.setCloseHandler(e -> e.getPlayer().sendMessage("clsoed"));
                             ili.open(player);
+                            Bukkit.getScheduler().scheduleSyncDelayedTask(this, () -> ili.close(), 100);
                             break;
                         }
                         case "test2": {
